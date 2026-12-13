@@ -43,7 +43,7 @@ async function render(fromSync) {
     const root = $('#app');
     if (!App.me) {
       root.innerHTML = `<form class="login card" data-f="login"><img src="logo.png" alt=""><h1>${esc(CONFIG.academyName)}</h1>
-        <input name="u" placeholder="Username" autocomplete="username" required><input name="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button>
+        <input name="u" placeholder="Username" autocomplete="username" required><input name="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button><p class="muted"><a href="licenses.txt" target="_blank" rel="noopener">Open-source licences</a></p>
         ${DB.live ? '' : '<p class="muted">Demo mode. Users: <b>admin</b>, <b>coach</b>, <b>student</b>, <b>student2</b>. Password: <b>demo123</b></p>'}</form>`;
       return;
     }

@@ -1,0 +1,12 @@
+Shri Guru Chess Academy uses open-source software from the Lichess project.
+
+Source code of this app: https://github.com/caintermay03-stack/chess-academy
+
+Board: Chessground, (c) lichess-org, GPL-3.0-or-later. https://github.com/lichess-org/chessground
+Pieces: cburnett set, (c) Colin M.L. Burnett, GPL-2.0-or-later.
+Sounds: "sfx" set, (c) Enigmahack, AGPL-3.0-or-later. https://github.com/lichess-org/lila
+Engine: Stockfish.js, GPL-3.0. https://github.com/nmrugg/stockfish.js
+Rules: chess.js, BSD-2-Clause.
+
+Full licence texts: lib/chessground-LICENSE.txt, lib/stockfish-LICENSE.txt,
+https://www.gnu.org/licenses/agpl-3.0.txt
