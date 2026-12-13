@@ -1,4 +1,4 @@
-const CACHE = 'academy-v1';
+const CACHE = 'academy-v2';
 self.addEventListener('install', () => self.skipWaiting());
 // network first so updates arrive; cache is only the offline fallback
 self.addEventListener('fetch', e => {

@@ -42,7 +42,7 @@ async function render(fromSync) {
   try {
     const root = $('#app');
     if (!App.me) {
-      root.innerHTML = `<form class="login card" data-f="login"><h1>♞ ${esc(CONFIG.academyName)}</h1>
+      root.innerHTML = `<form class="login card" data-f="login"><img src="logo.png" alt=""><h1>${esc(CONFIG.academyName)}</h1>
         <input name="u" placeholder="Username" autocomplete="username" required><input name="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button>
         ${DB.live ? '' : '<p class="muted">Demo mode. Users: <b>admin</b>, <b>coach</b>, <b>student</b>, <b>student2</b>. Password: <b>demo123</b></p>'}</form>`;
       return;
@@ -52,7 +52,7 @@ async function render(fromSync) {
     const a = document.activeElement;
     if (fromSync && a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && root.contains(a)) return;
     App.timers.forEach(clearInterval); App.timers = [];
-    root.innerHTML = `<header><b>♞ ${esc(CONFIG.academyName)}</b><span>${esc(App.me.name)} · ${esc(App.me.role)} <button class="link" data-a="logout">Log out</button></span></header>
+    root.innerHTML = `<header><b class="brand"><img src="logo.png" alt="">${esc(CONFIG.academyName)}</b><span>${esc(App.me.name)} · ${esc(App.me.role)} <button class="link" data-a="logout">Log out</button></span></header>
       <nav>${NAV.map(([r, l]) => `<button class="${App.route === r ? 'on' : ''}" data-a="go" data-id="${r}">${l}</button>`).join('')}</nav><main></main>`;
     VIEWS[App.route]($('main'), App.arg);
     const on = $('nav .on'); if (on) $('nav').scrollLeft = on.offsetLeft - 80;

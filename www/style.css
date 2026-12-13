@@ -1,9 +1,9 @@
-:root{--bg:#f4f2ec;--card:#fff;--ink:#1d2320;--muted:#6b746f;--brand:#1f3a2e;--accent:#c9922e;--line:#e3dfd4}
-@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b211e;--ink:#e9ece9;--muted:#98a39d;--brand:#2f5a47;--accent:#e0aa45;--line:#2c3531}}
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1d2320;--muted:#6b746f;--brand:#6e0f1f;--accent:#b8862a;--line:#e3dfd4}
+@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b211e;--ink:#e9ece9;--muted:#98a39d;--brand:#86172b;--accent:#c99632;--line:#2c3531}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--brand);color:#fff}
-header .link{color:#fff;text-decoration:underline}
+header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:#000;color:#d9a441;align-items:center;border-bottom:2px solid #b8862a}
+header .link{color:#e6c692;text-decoration:underline}
 nav{display:flex;gap:4px;overflow-x:auto;padding:8px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav button{white-space:nowrap;background:transparent;color:var(--ink)}
 button.on,nav button.on,.tabs button.on{background:var(--accent);color:#fff}
@@ -49,3 +49,7 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .checks{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
 .clock{display:flex;justify-content:space-between;padding:6px 4px}.clock b{font-variant-numeric:tabular-nums;font-size:20px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:20;max-width:90%}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:36px;height:36px}
+.login img{width:180px;max-width:70%;margin:0 auto;border-radius:12px}
+.login h1{font-size:22px;margin:4px 0}
+@media(prefers-color-scheme:dark){.link{color:#e6c692}}
