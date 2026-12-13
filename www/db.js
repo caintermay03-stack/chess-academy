@@ -42,7 +42,8 @@
       async createUser(d) { if (load().profiles.some(x => x.username === d.username)) throw new Error('Username already taken');
         return (await DB.save('profiles', { ...d, active: true })).id; },
       async resetPassword(id, password) { return DB.save('profiles', { id, password }); },
-      async changePassword(password) { return DB.save('profiles', { id: me.id, password }); }
+      async changePassword(password) { return DB.save('profiles', { id: me.id, password }); },
+      async checkPassword(u, password) { return load().profiles.some(x => x.username === u && x.password === password); }
     });
     window.addEventListener('storage', e => { if (e.key === KEY) changed(); });
     return;
@@ -89,6 +90,14 @@
       return r.data.user.id;
     },
     async resetPassword(id, pw) { ok(await sb.rpc('admin_set_password', { target: id, new_password: pw })); },
-    async changePassword(password) { ok(await sb.auth.updateUser({ password })); }
+    async changePassword(password) { ok(await sb.auth.updateUser({ password })); },
+    async checkPassword(u, password) {
+      // separate client so the admin stays signed in; no sign-out, which would end the user's own sessions
+      const tmp = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'tmp' } });
+      const r = await tmp.auth.signInWithPassword({ email: email(u), password });
+      if (!r.error) return true;
+      if (/invalid login/i.test(r.error.message)) return false;
+      throw new Error(r.error.message);
+    }
   });
 })();

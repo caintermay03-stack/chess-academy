@@ -36,7 +36,7 @@ const TABS = {
   users(m) {
     m.innerHTML = `<div class="card">${table(['Name', 'Username', 'Role', 'Batch', 'FIDE ID', 'Guardian', ''], D('profiles').map(p => [esc(p.name), esc(p.username), esc(p.role),
       p.role === 'student' ? `<select data-batch="${p.id}">${opt(D('batches'), p.batch, 'name', 'None')}</select>` : '-', esc(p.fide || '-'), guardian(p.id),
-      p.id === App.me.id ? '' : `<button data-a="toggle" data-id="${p.id}">${p.active ? 'Disable' : 'Enable'}</button> <button data-a="pwd" data-id="${p.id}">Reset password</button>`]))}</div>
+      p.id === App.me.id ? '' : `<button data-a="share" data-id="${p.id}">📤 Share</button> <button data-a="toggle" data-id="${p.id}">${p.active ? 'Disable' : 'Enable'}</button> <button data-a="pwd" data-id="${p.id}">Reset password</button>`]))}</div>
     <form class="card" data-f="user"><h3>Create login</h3><input name="name" placeholder="Full name" required><input name="username" placeholder="Username (letters and numbers)" pattern="[A-Za-z0-9._\\-]{3,30}" required><input name="password" placeholder="Password (min 6)" minlength="6" required>
     <select name="role"><option value="student">Student</option><option value="coach">Coach</option><option value="admin">Admin</option></select><select name="batch">${opt(D('batches'), '', 'name', 'No batch')}</select><input name="fide" placeholder="FIDE ID (optional)"><button>Create</button></form>
     ${importCard()}`;
@@ -68,7 +68,7 @@ App.forms.class = async (v, f) => {
   toast('Scheduled');
 };
 App.forms.batch = async (v, f) => { f.reset(); await DB.save('batches', { name: v.name, coach: v.coach }); };
-App.forms.user = async (v, f) => { await DB.createUser({ ...v, username: v.username.toLowerCase() }); f.reset(); document.activeElement.blur(); toast('Login created'); render(); };
+App.forms.user = async (v, f) => { const id = await DB.createUser({ ...v, username: v.username.toLowerCase() }); App.passwords[id] = v.password; f.reset(); document.activeElement.blur(); toast('Login created'); render(); };
 App.forms.fee = async (v, f) => {
   const list = v.who === 'all' ? students() : v.who.startsWith('b:') ? students().filter(s => s.batch === v.who.slice(2)) : students().filter(s => s.id === v.who.slice(2));
   if (!list.length) throw new Error('No students selected'); f.reset();
@@ -77,4 +77,4 @@ App.forms.fee = async (v, f) => {
 };
 App.actions.toggle = id => DB.save('profiles', { id, active: !byId('profiles', id).active });
 App.actions.paid = id => { const f = byId('fees', id); return DB.save('fees', { ...f, paid: f.paid ? '' : today() }); };
-App.actions.pwd = async id => { const p = prompt('New password (min 6 characters)'); if (!p) return; if (p.length < 6) throw new Error('Too short'); await DB.resetPassword(id, p); toast('Password changed'); };
+App.actions.pwd = async id => { const p = prompt('New password (min 6 characters)'); if (!p) return; if (p.length < 6) throw new Error('Too short'); await DB.resetPassword(id, p); App.passwords[id] = p; toast('Password changed'); };

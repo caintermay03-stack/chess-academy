@@ -48,11 +48,12 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .chat{max-height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:60px}
 .checks{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
 .clock{display:flex;justify-content:space-between;padding:6px 4px}.clock b{font-variant-numeric:tabular-nums;font-size:20px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:20;max-width:90%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:60;max-width:90%}
 .brand{display:flex;align-items:center;gap:8px}.brand img{width:36px;height:36px}
 .login img{width:180px;max-width:70%;margin:0 auto;border-radius:12px}
 .login h1{font-size:22px;margin:4px 0}
 @media(prefers-color-scheme:dark){.link{color:#e6c692}}
-#impbox { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-#impbox .card { width: 100%; max-width: 440px; max-height: 80vh; overflow: auto; }
+#impbox, #sharebox { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+#impbox .card, #sharebox .card { width: 100%; max-width: 440px; max-height: 80vh; overflow: auto; }
 #impbox p { white-space: pre-line; }
+#sharebox textarea { width: 100%; box-sizing: border-box; height: 45vh; font: inherit; }

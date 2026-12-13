@@ -5,5 +5,6 @@ window.CONFIG = {
   supabaseUrl: 'https://lrcbhpgnhwerkzoowunm.supabase.co',
   supabaseAnonKey: 'sb_publishable_xfU3zXbYtw8uGRFBDurRUg_RsYYQc9R',
   // Usernames become username@loginDomain internally. No real mailbox is needed.
+  siteUrl: 'https://shriguruchess.netlify.app/',
   loginDomain: 'mychessacademy.app'
 };
