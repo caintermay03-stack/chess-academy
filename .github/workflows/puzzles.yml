@@ -1,0 +1,15 @@
+name: Puzzle library
+on:
+  push:
+    paths: [build_puzzles.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build_puzzles.py
+        env:
+          TOKEN: ${{ github.token }}
