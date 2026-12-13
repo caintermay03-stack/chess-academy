@@ -40,7 +40,7 @@
         save(s); changed(); return row; },
       async remove(t, id) { const s = load(); s[t] = (s[t] || []).filter(x => x.id !== id); save(s); changed(); },
       async createUser(d) { if (load().profiles.some(x => x.username === d.username)) throw new Error('Username already taken');
-        return (await DB.save('profiles', { ...d, active: true })).id; },
+        return (await DB.save('profiles', { ...d, active: true, created: new Date().toISOString() })).id; },
       async resetPassword(id, password) { return DB.save('profiles', { id, password }); },
       async changePassword(password) { return DB.save('profiles', { id: me.id, password }); },
       async checkPassword(u, password) { return load().profiles.some(x => x.username === u && x.password === password); }

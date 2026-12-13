@@ -7,6 +7,7 @@ VIEWS.manage = m => {
   m.querySelectorAll('[data-t2]').forEach(b => b.onclick = () => { S.tab = b.dataset.t2; render(); });
   TABS[S.tab]($('#tab', m), S);
 };
+const newestFirst = list => list.slice().reverse().sort((a, b) => (b.created || '').localeCompare(a.created || ''));
 const batchName = id => id ? (byId('batches', id) || {}).name || '-' : 'Everyone';
 const TABS = {
   schedule(m) {
@@ -34,7 +35,7 @@ const TABS = {
     <form class="card" data-f="batch"><h3>New batch</h3><input name="name" placeholder="Batch name" required><select name="coach">${opt(coaches(), App.me.id)}</select><button>Create</button></form>`;
   },
   users(m) {
-    m.innerHTML = `<div class="card">${table(['Name', 'Username', 'Role', 'Batch', 'FIDE ID', 'Guardian', ''], D('profiles').map(p => [esc(p.name), esc(p.username), esc(p.role),
+    m.innerHTML = `<div class="card">${table(['Name', 'Username', 'Role', 'Batch', 'FIDE ID', 'Guardian', ''], newestFirst(D('profiles')).map(p => [esc(p.name), esc(p.username), esc(p.role),
       p.role === 'student' ? `<select data-batch="${p.id}">${opt(D('batches'), p.batch, 'name', 'None')}</select>` : '-', esc(p.fide || '-'), guardian(p.id),
       p.id === App.me.id ? '' : `<button data-a="share" data-id="${p.id}">📤 Share</button> <button data-a="toggle" data-id="${p.id}">${p.active ? 'Disable' : 'Enable'}</button> <button data-a="pwd" data-id="${p.id}">Reset password</button>`]))}</div>
     <form class="card" data-f="user"><h3>Create login</h3><input name="name" placeholder="Full name" required><input name="username" placeholder="Username (letters and numbers)" pattern="[A-Za-z0-9._\\-]{3,30}" required><input name="password" placeholder="Password (min 6)" minlength="6" required>
