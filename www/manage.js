@@ -34,11 +34,13 @@ const TABS = {
     <form class="card" data-f="batch"><h3>New batch</h3><input name="name" placeholder="Batch name" required><select name="coach">${opt(coaches(), App.me.id)}</select><button>Create</button></form>`;
   },
   users(m) {
-    m.innerHTML = `<div class="card">${table(['Name', 'Username', 'Role', 'Batch', 'FIDE ID', ''], D('profiles').map(p => [esc(p.name), esc(p.username), esc(p.role),
-      p.role === 'student' ? `<select data-batch="${p.id}">${opt(D('batches'), p.batch, 'name', 'None')}</select>` : '-', esc(p.fide || '-'),
+    m.innerHTML = `<div class="card">${table(['Name', 'Username', 'Role', 'Batch', 'FIDE ID', 'Guardian', ''], D('profiles').map(p => [esc(p.name), esc(p.username), esc(p.role),
+      p.role === 'student' ? `<select data-batch="${p.id}">${opt(D('batches'), p.batch, 'name', 'None')}</select>` : '-', esc(p.fide || '-'), guardian(p.id),
       p.id === App.me.id ? '' : `<button data-a="toggle" data-id="${p.id}">${p.active ? 'Disable' : 'Enable'}</button> <button data-a="pwd" data-id="${p.id}">Reset password</button>`]))}</div>
     <form class="card" data-f="user"><h3>Create login</h3><input name="name" placeholder="Full name" required><input name="username" placeholder="Username (letters and numbers)" pattern="[A-Za-z0-9._\\-]{3,30}" required><input name="password" placeholder="Password (min 6)" minlength="6" required>
-    <select name="role"><option value="student">Student</option><option value="coach">Coach</option><option value="admin">Admin</option></select><select name="batch">${opt(D('batches'), '', 'name', 'No batch')}</select><input name="fide" placeholder="FIDE ID (optional)"><button>Create</button></form>`;
+    <select name="role"><option value="student">Student</option><option value="coach">Coach</option><option value="admin">Admin</option></select><select name="batch">${opt(D('batches'), '', 'name', 'No batch')}</select><input name="fide" placeholder="FIDE ID (optional)"><button>Create</button></form>
+    ${importCard()}`;
+    bindImport(m);
     m.querySelectorAll('[data-batch]').forEach(s => s.onchange = () => guard(() => DB.save('profiles', { id: s.dataset.batch, batch: s.value })));
   },
   fees(m) {

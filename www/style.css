@@ -53,3 +53,6 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .login img{width:180px;max-width:70%;margin:0 auto;border-radius:12px}
 .login h1{font-size:22px;margin:4px 0}
 @media(prefers-color-scheme:dark){.link{color:#e6c692}}
+#impbox { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+#impbox .card { width: 100%; max-width: 440px; max-height: 80vh; overflow: auto; }
+#impbox p { white-space: pre-line; }

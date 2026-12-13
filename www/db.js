@@ -40,8 +40,9 @@
         save(s); changed(); return row; },
       async remove(t, id) { const s = load(); s[t] = (s[t] || []).filter(x => x.id !== id); save(s); changed(); },
       async createUser(d) { if (load().profiles.some(x => x.username === d.username)) throw new Error('Username already taken');
-        return DB.save('profiles', { ...d, active: true }); },
-      async resetPassword(id, password) { return DB.save('profiles', { id, password }); }
+        return (await DB.save('profiles', { ...d, active: true })).id; },
+      async resetPassword(id, password) { return DB.save('profiles', { id, password }); },
+      async changePassword(password) { return DB.save('profiles', { id: me.id, password }); }
     });
     window.addEventListener('storage', e => { if (e.key === KEY) changed(); });
     return;
@@ -85,7 +86,9 @@
       if (r.error) throw new Error(r.error.message);
       const { password, ...p } = d;
       await DB.save('profiles', { ...p, id: r.data.user.id, active: true });
+      return r.data.user.id;
     },
-    async resetPassword(id, pw) { ok(await sb.rpc('admin_set_password', { target: id, new_password: pw })); }
+    async resetPassword(id, pw) { ok(await sb.rpc('admin_set_password', { target: id, new_password: pw })); },
+    async changePassword(password) { ok(await sb.auth.updateUser({ password })); }
   });
 })();

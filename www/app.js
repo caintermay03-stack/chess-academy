@@ -30,7 +30,7 @@ document.addEventListener('submit', e => {
   guard(async () => { await App.forms[f.dataset.f](v, f); });
 });
 
-const TABLES = ['profiles', 'batches', 'classes', 'attendance', 'fees', 'announcements', 'puzzles', 'homework', 'attempts', 'studies', 'openings', 'drills', 'games', 'tournaments', 'entries', 'rooms', 'messages'];
+const TABLES = ['profiles', 'batches', 'classes', 'attendance', 'fees', 'announcements', 'puzzles', 'homework', 'attempts', 'studies', 'openings', 'drills', 'games', 'tournaments', 'entries', 'rooms', 'messages', 'contacts'];
 async function loadAll() { const r = await Promise.all(TABLES.map(t => DB.list(t))); TABLES.forEach((t, i) => App.data[t] = r[i]); const me = byId('profiles', App.me.id); if (me) App.me = me; }
 
 const NAV = [['home', '🏠 Home'], ['train', '🧩 Homework'], ['classroom', '🎓 Classroom'], ['play', '♟ Play'], ['tournaments', '🏆 Tournaments'], ['studies', '📚 Study'], ['openings', '📖 Openings'], ['analysis', '🔍 Analysis'], ['manage', '🗂 Academy']];
@@ -52,7 +52,7 @@ async function render(fromSync) {
     const a = document.activeElement;
     if (fromSync && a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && root.contains(a)) return;
     App.timers.forEach(clearInterval); App.timers = [];
-    root.innerHTML = `<header><b class="brand"><img src="logo.png" alt="">${esc(CONFIG.academyName)}</b><span>${esc(App.me.name)} · ${esc(App.me.role)} <button class="link" data-a="logout">Log out</button></span></header>
+    root.innerHTML = `<header><b class="brand"><img src="logo.png" alt="">${esc(CONFIG.academyName)}</b><span>${esc(App.me.name)} · ${esc(App.me.role)} <button class="link" data-a="password">Change password</button> <button class="link" data-a="logout">Log out</button></span></header>
       <nav>${NAV.map(([r, l]) => `<button class="${App.route === r ? 'on' : ''}" data-a="go" data-id="${r}">${l}</button>`).join('')}</nav><main></main>`;
     VIEWS[App.route]($('main'), App.arg);
     const on = $('nav .on'); if (on) $('nav').scrollLeft = on.offsetLeft - 80;
