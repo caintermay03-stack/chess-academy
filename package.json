@@ -2,6 +2,15 @@
   "name": "chess-academy",
   "version": "1.0.0",
   "private": true,
-  "dependencies": { "@capacitor/android": "^6.2.0", "@capacitor/core": "^6.2.0" },
-  "devDependencies": { "@capacitor/cli": "^6.2.0" }
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/assets": "^3.0.5"
+  },
+  "scripts": {
+    "capacitor:sync:after": "capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'"
+  }
 }
